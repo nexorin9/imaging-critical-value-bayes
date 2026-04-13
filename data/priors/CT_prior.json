@@ -1,0 +1,9 @@
+{
+  "exam_type": "CT",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 100.5,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

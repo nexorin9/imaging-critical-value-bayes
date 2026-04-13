@@ -1,0 +1,10 @@
+{
+  "exam_type": "腹部CT",
+  "distribution": "lognormal",
+  "parameters": {
+    "shape": 0.2673779596626652,
+    "loc": 0.0,
+    "scale": 174.5405733974858
+  },
+  "num_params": 2
+}

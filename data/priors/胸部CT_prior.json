@@ -1,0 +1,9 @@
+{
+  "exam_type": "胸部CT",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 155.33333333333334,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

@@ -1,0 +1,9 @@
+{
+  "exam_type": "血管超声",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 158.2,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

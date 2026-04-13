@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影像危急值贝叶斯推断系统 - 监控看板</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1>🚨 影像危急值贝叶斯推断系统</h1>
+                <span class="subtitle">影像危急值漏传风险实时监控</span>
+            </div>
+            <div class="header-right">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">连接中...</span>
+                </div>
+                <button class="btn-refresh" onclick="refreshAll()">🔄 刷新数据</button>
+            </div>
+        </header>
+
+        <!-- 统计卡片区域 -->
+        <section class="stats-cards">
+            <div class="stat-card stat-total" id="statTotal">
+                <div class="stat-icon">📋</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalUnconfirmed">--</div>
+                    <div class="stat-label">未确认总数</div>
+                </div>
+            </div>
+            <div class="stat-card stat-critical" id="statCritical">
+                <div class="stat-icon">🔴</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="highRiskCount">--</div>
+                    <div class="stat-label">高风险数</div>
+                </div>
+            </div>
+            <div class="stat-card stat-medium" id="statMedium">
+                <div class="stat-icon">🟠</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="mediumRiskCount">--</div>
+                    <div class="stat-label">中风险数</div>
+                </div>
+            </div>
+            <div class="stat-card stat-confirmed" id="statConfirmed">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="confirmedCount">--</div>
+                    <div class="stat-label">已处理数</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 筛选器区域 -->
+        <section class="filters">
+            <div class="filter-group">
+                <label for="deptFilter">科室:</label>
+                <select id="deptFilter" onchange="applyFilters()">
+                    <option value="">全部科室</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="riskFilter">风险等级:</label>
+                <select id="riskFilter" onchange="applyFilters()">
+                    <option value="">全部等级</option>
+                    <option value="critical">极高风险</option>
+                    <option value="high">高风险</option>
+                    <option value="medium">中风险</option>
+                    <option value="low">低风险</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="thresholdFilter">阈值:</label>
+                <input type="number" id="thresholdFilter" min="0" max="1" step="0.05" value="0.3" onchange="applyFilters()">
+            </div>
+            <div class="filter-group">
+                <label for="windowFilter">等待时间 ≥</label>
+                <input type="number" id="windowFilter" min="0" step="10" value="0" onchange="applyFilters()"> 分钟
+            </div>
+        </section>
+
+        <!-- 告警表格区域 -->
+        <section class="alerts-section">
+            <h2>📊 活跃告警列表</h2>
+            <div class="table-container">
+                <table class="alerts-table">
+                    <thead>
+                        <tr>
+                            <th>患者ID</th>
+                            <th>检查类型</th>
+                            <th>危急值</th>
+                            <th>科室</th>
+                            <th>医生</th>
+                            <th>后验概率</th>
+                            <th>风险等级</th>
+                            <th>等待时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alertsTableBody">
+                        <tr class="loading-row">
+                            <td colspan="9" class="loading">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 时间序列图区域 -->
+        <section class="chart-section">
+            <h2>📈 后验概率变化曲线</h2>
+            <div class="chart-container">
+                <div class="chart-controls">
+                    <select id="examSelect" onchange="loadChartData()">
+                        <option value="">-- 选择检查记录 --</option>
+                    </select>
+                    <button class="btn-small" onclick="loadChartData()">加载曲线</button>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="probabilityChart"></canvas>
+                </div>
+                <div id="chartPlaceholder" class="chart-placeholder">
+                    请从上方选择一个检查记录查看后验概率变化曲线
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

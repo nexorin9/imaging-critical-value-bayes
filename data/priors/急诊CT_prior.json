@@ -1,0 +1,9 @@
+{
+  "exam_type": "急诊CT",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 81.0,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

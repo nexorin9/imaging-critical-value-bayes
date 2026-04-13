@@ -1,0 +1,10 @@
+{
+  "exam_type": "头颅CT",
+  "distribution": "lognormal",
+  "parameters": {
+    "shape": 0.610816184175662,
+    "loc": 0.0,
+    "scale": 86.31478122566637
+  },
+  "num_params": 2
+}

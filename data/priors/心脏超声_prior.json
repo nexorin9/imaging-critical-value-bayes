@@ -1,0 +1,9 @@
+{
+  "exam_type": "心脏超声",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 130.75,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

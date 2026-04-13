@@ -1,0 +1,10 @@
+{
+  "exam_type": "急诊X光",
+  "distribution": "lognormal",
+  "parameters": {
+    "shape": 0.6647835176952979,
+    "loc": 0.0,
+    "scale": 90.67229934061682
+  },
+  "num_params": 2
+}

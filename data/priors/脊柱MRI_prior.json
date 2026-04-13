@@ -1,0 +1,10 @@
+{
+  "exam_type": "脊柱MRI",
+  "distribution": "lognormal",
+  "parameters": {
+    "shape": 0.39356458774794323,
+    "loc": 0.0,
+    "scale": 132.5231563593725
+  },
+  "num_params": 2
+}

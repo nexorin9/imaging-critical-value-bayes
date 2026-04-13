@@ -1,0 +1,10 @@
+{
+  "exam_type": "X光",
+  "distribution": "lognormal",
+  "parameters": {
+    "shape": 0.571050783383463,
+    "loc": 0.0,
+    "scale": 83.05280084745276
+  },
+  "num_params": 2
+}

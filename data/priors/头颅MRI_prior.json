@@ -1,0 +1,9 @@
+{
+  "exam_type": "头颅MRI",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 113.25,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

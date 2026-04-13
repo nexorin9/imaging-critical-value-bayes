@@ -1,0 +1,9 @@
+{
+  "exam_type": "MRI",
+  "distribution": "exponential",
+  "parameters": {
+    "scale": 39.666666666666664,
+    "loc": 0.0
+  },
+  "num_params": 1
+}

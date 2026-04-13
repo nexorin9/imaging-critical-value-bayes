@@ -1,0 +1,10 @@
+{
+  "exam_type": "常规心电图",
+  "distribution": "lognormal",
+  "parameters": {
+    "shape": 0.32775525124589133,
+    "loc": 0.0,
+    "scale": 178.95624327076766
+  },
+  "num_params": 2
+}
